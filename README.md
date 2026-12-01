@@ -1,5 +1,7 @@
 # ci-triage
 
+**Live site:** [https://gerardrecinto.github.io/ci-triage/](https://gerardrecinto.github.io/ci-triage/)
+
 ![CI](https://github.com/gerardrecinto/ci-triage/actions/workflows/ci.yml/badge.svg)
 ![Release](https://github.com/gerardrecinto/ci-triage/actions/workflows/release.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
