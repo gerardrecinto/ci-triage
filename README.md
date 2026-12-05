@@ -190,6 +190,8 @@ Rather than a feature checklist, here is how each concept appears in the actual 
 ## Install
 
 ```bash
+git clone https://github.com/gerardrecinto/ci-triage.git && cd ci-triage
+
 # core (no LLM)
 pip install -e .
 
