@@ -135,3 +135,18 @@ class TestGitHubActionsParserStepFailure:
         entries = self.parser.parse(log)
         sites = self.parser.extract_failure_sites(entries)
         assert any("exited with code 1" in s.error_message for s in sites)
+
+    def test_extracts_file_annotation_with_properties_and_encoded_message(self):
+        log = "::error file=src/app.py,line=12,col=4,title=Lint%3Acheck::bad%3Aexpected%3Avalue"
+        entries = self.parser.parse(log)
+        sites = self.parser.extract_failure_sites(entries)
+        assert len(sites) == 1
+        assert sites[0].file == "src/app.py"
+        assert sites[0].line == 12
+        assert sites[0].column == 4
+        assert sites[0].error_message == "bad:expected:value"
+
+    def test_annotation_message_is_decoded_once(self):
+        entries = self.parser.parse("::error file=a.py,line=1::path %253A and 100%25%0Anext")
+        sites = self.parser.extract_failure_sites(entries)
+        assert sites[0].error_message == "path %3A and 100%\nnext"
