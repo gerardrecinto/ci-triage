@@ -60,7 +60,8 @@ class GitHubActionsParser:
             m = _GHA_ERROR_FILE.match(entry.raw.strip())
             if m:
                 message = m.group(4)
-                for encoded, decoded in (("%25", "%"), ("%0D", "\r"), ("%0A", "\n"), ("%3A", ":")):
+                # %25 goes last, so an escaped %253A stays %3A.
+                for encoded, decoded in (("%0D", "\r"), ("%0A", "\n"), ("%3A", ":"), ("%25", "%")):
                     message = re.sub(encoded, decoded, message, flags=re.IGNORECASE)
                 sites.append(FailureSite(
                     file=m.group(1), line=int(m.group(2)),

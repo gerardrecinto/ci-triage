@@ -145,3 +145,8 @@ class TestGitHubActionsParserStepFailure:
         assert sites[0].line == 12
         assert sites[0].column == 4
         assert sites[0].error_message == "bad:expected:value"
+
+    def test_annotation_message_is_decoded_once(self):
+        entries = self.parser.parse("::error file=a.py,line=1::path %253A and 100%25%0Anext")
+        sites = self.parser.extract_failure_sites(entries)
+        assert sites[0].error_message == "path %3A and 100%\nnext"
